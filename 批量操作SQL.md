@@ -1,0 +1,32 @@
+Welcome to the mybatis-3 wiki!
+
+## batchUpdate
+```xml
+<update id="batchUpdate">
+        UPDATE spec_item
+        SET `index` = CASE
+        <foreach collection="list" item="item" index="index">
+            WHEN id = #{item.id} THEN #{item.index}
+        </foreach>
+        END,
+        update_time = CASE
+        <foreach collection="list" item="item" index="index">
+            WHEN id = #{item.id} THEN #{item.updateTime}
+        </foreach>
+        END,
+        update_by = CASE
+        <foreach collection="list" item="item" index="index">
+            WHEN id = #{item.id} THEN #{item.updateBy}
+        </foreach>
+        END,
+        update_by_no = CASE
+        <foreach collection="list" item="item" index="index">
+            WHEN id = #{item.id} THEN #{item.updateByNo}
+        </foreach>
+        END
+        WHERE id IN
+        <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+            #{item.id}
+        </foreach>
+    </update>
+```
