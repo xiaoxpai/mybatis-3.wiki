@@ -46,3 +46,17 @@ Welcome to the mybatis-3 wiki!
             )
         </foreach>
 ```
+
+---
+
+## batchDel
+```xml
+   <delete id="batchDelByAppId">
+        DELETE FROM app_admin
+        WHERE admin_no = #{adminNo}
+        AND app_id IN
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item.appId} 
+        </foreach>
+    </delete>
+```
