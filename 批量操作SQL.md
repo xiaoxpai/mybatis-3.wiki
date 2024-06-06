@@ -30,3 +30,19 @@ Welcome to the mybatis-3 wiki!
         </foreach>
     </update>
 ```
+
+---
+
+## batchInsert
+```xml
+  insert into emp_role
+        (
+            emp_no, role_id, app_id
+        )
+        values
+        <foreach collection="list" separator="," item="item">
+            (
+                #{item.empNo}, #{item.roleId}, #{item.appId}
+            )
+        </foreach>
+```
